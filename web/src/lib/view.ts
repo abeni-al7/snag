@@ -3,7 +3,7 @@
 
 import {
   anchoredAtStart, attack, check, codePoints, compile, equivalenceText, lengthFor, parse, report, run, STEPS_PER_SECOND,
-  type Equivalence, type Finding, type Regex, type TraceEvent, type Verdict,
+  type Equivalence, type Finding, type Node, type Regex, type TraceEvent, type Verdict,
 } from '@snag/core'
 
 export interface FindingView {
@@ -113,10 +113,35 @@ function traceInput(re: Regex, f: Finding): string {
   return best
 }
 
-/** An input for a safe pattern: something it nearly matches, so the trace has work in it. */
+/** A typical input for a safe pattern: one the pattern matches, built by walking it. */
 function safeInput(re: Regex): string {
-  const sample = [...re.source.replace(/\\[dws]/g, 'a').replace(/[\^$()?:*+{}[\]|\\]/g, '')].filter((c) => /[\w@.\- ]/.test(c))
-  return (sample.join('').slice(0, 10) || 'abc') + '!'
+  const out: string[] = []
+  const walk = (n: Node): void => {
+    switch (n.type) {
+      case 'char': {
+        const c = n.set.pick()
+        if (c !== null) out.push(String.fromCodePoint(c))
+        return
+      }
+      case 'seq':
+        return n.items.forEach(walk)
+      case 'alt':
+        return walk(n.options[0]!)
+      case 'group':
+        return walk(n.body)
+      case 'repeat': {
+        const times = Math.min(Math.max(n.min, n.max === Infinity ? 3 : Math.min(n.max, 3)), 12)
+        for (let i = 0; i < times; i++) walk(n.body)
+        return
+      }
+      default:
+        return
+    }
+  }
+  walk(re.ast)
+  const text = out.join('').slice(0, 24)
+  if (text && run(compile(re), re, text, { maxSteps: 50_000 }).matched) return text
+  return 'abc123'
 }
 
 export function analyzeView(source: string, flags: string): View {

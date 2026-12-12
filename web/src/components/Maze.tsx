@@ -12,14 +12,16 @@ interface Props {
   onActive: (span: readonly [number, number] | null, which: 'original' | 'rewrite') => void
 }
 
-const ROW = 22
-const LABEL = 34
-const HEAD = 6
+const CELL = 34
+const PAD = 10
+const HEAD = 34
+const GAP = 8
 
 /**
- * The search maze: input characters down the side, one column per step the
- * engine takes. The route moves down a row each time a character is taken
- * and jumps back up when the engine backs out of a dead end.
+ * The search maze: the input across the top in cells, one row per move. The
+ * route crosses a cell to the right each time the engine takes a character,
+ * stops against a wall at a dead end, and doubles back to the left each time
+ * the engine backs up to try another way.
  */
 export function Maze({ source, rewriteSource, trace, rewriteTrace, onActive }: Props) {
   const [which, setWhich] = useState<'original' | 'rewrite'>('original')
@@ -63,7 +65,7 @@ export function Maze({ source, rewriteSource, trace, rewriteTrace, onActive }: P
   }, [ev, index, last, which, onActive])
 
   const { width, height, path, done, deadEnds, x, y } = useMemo(() => layout(t), [t])
-  const head = ev ? { cx: x(index) + colWidth(t) / 2, cy: y(posAfter(ev)) } : null
+  const head = ev ? { cx: x(posAfter(ev)), cy: y(index + 1) } : null
   const doneUpTo = done.slice(0, index + 1).join(' ')
 
   const backs = t.events.filter((e) => e.kind === 'back').length
@@ -85,25 +87,23 @@ export function Maze({ source, rewriteSource, trace, rewriteTrace, onActive }: P
       </header>
       <p className="panel-lede">
         The engine reading <code>{t.chars.map(visible).join('')}</code>: {plural(t.steps, 'step')}, {plural(backs, 'back-up')}{t.matched ? ', then a match' : ', and no match'}.
-        {' '}Each column below is one move: taking a character, hitting a dead end or backing up.{t.cut && ' The drawing stops at the first 1,200 moves.'}
       </p>
       <div className={`maze-scroll${which === 'rewrite' ? ' is-rewrite' : ''}`}>
-        <svg className="maze" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Route of ${t.events.length} steps over ${t.chars.length} characters`}>
+        <svg className="maze" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Route of ${t.events.length} moves over ${t.chars.length} characters`}>
           {t.chars.map((c, i) => (
             <g key={i}>
-              <rect className="maze-row" x={LABEL} y={y(i)} width={width - LABEL} height={ROW} />
-              <text className="maze-char" x={LABEL / 2} y={y(i) + ROW / 2 + 5} textAnchor="middle">
+              <rect className="maze-cell" x={x(i)} y={0} width={CELL} height={HEAD - 4} />
+              <text className="maze-char" x={x(i) + CELL / 2} y={HEAD / 2 + 3} textAnchor="middle">
                 {visible(c)}
               </text>
+              <line className="maze-lane" x1={x(i)} x2={x(i)} y1={HEAD} y2={height} />
             </g>
           ))}
-          <line className="maze-end" x1={LABEL} x2={width} y1={y(t.chars.length)} y2={y(t.chars.length)} />
+          <line className="maze-lane is-end" x1={x(t.chars.length)} x2={x(t.chars.length)} y1={0} y2={height} />
           <path className="maze-route is-ahead" d={path} />
           <path className="maze-route is-done" d={doneUpTo} />
-          {deadEnds.map((d, i) =>
-            d.i <= index ? <line key={i} className="maze-wall" x1={d.x - 4} x2={d.x + 4} y1={d.y} y2={d.y} /> : null,
-          )}
-          {head && <circle className="maze-head" cx={head.cx} cy={head.cy} r={4.5} />}
+          {deadEnds.map((d, i) => (d.i <= index ? <line key={i} className="maze-wall" x1={d.x - 6} x2={d.x + 6} y1={d.y} y2={d.y} /> : null))}
+          {head && <circle className="maze-head" cx={head.cx} cy={head.cy} r={5} />}
         </svg>
       </div>
       <div className="scrub">
@@ -135,11 +135,13 @@ export function Maze({ source, rewriteSource, trace, rewriteTrace, onActive }: P
       <p className="scrub-caption" aria-live="polite">
         {ev ? describe(ev, src, t.chars) : 'No steps recorded.'}
       </p>
+      <p className="maze-legend">
+        One row per move, top to bottom. The route crosses each character the engine takes, stops at a wall at a dead end, and doubles back left when the engine backs up.
+        {t.cut && ' The drawing stops at the first 1,200 moves.'}
+      </p>
     </section>
   )
 }
-
-const colWidth = (t: TraceView) => Math.max(1.5, Math.min(14, 760 / Math.max(1, t.events.length)))
 
 /** Where the engine stands after an event. */
 function posAfter(e: TraceEvent): number {
@@ -147,32 +149,28 @@ function posAfter(e: TraceEvent): number {
 }
 
 function layout(t: TraceView) {
-  const w = colWidth(t)
-  const x = (i: number) => LABEL + i * w
-  const y = (pos: number) => HEAD + pos * ROW
-  const width = Math.ceil(LABEL + t.events.length * w + 8)
-  const height = HEAD + (t.chars.length + 1) * ROW
+  const row = Math.max(1.4, Math.min(9, 240 / Math.max(1, t.events.length)))
+  const x = (pos: number) => PAD + pos * CELL
+  const y = (i: number) => HEAD + GAP + i * row
+  const width = PAD * 2 + t.chars.length * CELL
+  const height = Math.ceil(y(t.events.length) + GAP)
   const done: string[] = []
   const deadEnds: { i: number; x: number; y: number }[] = []
   let pos = 0
-  let cx = LABEL
-  // One path segment per event, so the drawn route can stop at any step.
+  // One path segment per move, so the drawn route can stop at any move.
   for (let i = 0; i < t.events.length; i++) {
     const e = t.events[i]!
-    const nx = cx + w
-    let seg = i === 0 ? `M${cx},${y(pos)}` : ''
+    let seg = i === 0 ? `M${x(pos)},${y(0)}` : ''
     if (e.kind === 'back') {
-      seg += `V${y(e.pos)}H${nx}`
+      seg += `H${x(e.pos)}`
       pos = e.pos
     } else if (e.kind === 'try') {
-      seg += `H${nx}V${y(e.pos + 1)}`
+      seg += `H${x(e.pos + 1)}`
       pos = e.pos + 1
-    } else {
-      seg += `H${nx}`
-      if (e.kind === 'fail') deadEnds.push({ i, x: nx, y: y(pos) })
     }
+    seg += `V${y(i + 1)}`
+    if (e.kind === 'fail') deadEnds.push({ i, x: x(pos), y: y(i + 1) })
     done.push(seg)
-    cx = nx
   }
   return { width, height, path: done.join(' '), done, deadEnds, x, y }
 }

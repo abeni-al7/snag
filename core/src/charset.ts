@@ -159,10 +159,19 @@ export function showChar(c: number): string {
 
 /** A short description of a set for people: [a-z0-9_] style. */
 export function describe(set: CharSet): string {
+  // Very large sets read better as what they leave out.
+  if (set.size() > 0x8000) {
+    const top = set.ranges[set.ranges.length - 1]![1] > MAX_BMP ? MAX_UNICODE : MAX_BMP
+    const rest = set.negate(top)
+    if (rest.isEmpty()) return 'any character'
+    if (rest.equals(LINE_TERMINATOR)) return 'any character except a line break'
+    return `any character except ${describe(rest)}`
+  }
   if (set.equals(WORD)) return '\\w'
   if (set.equals(DIGIT)) return '\\d'
   if (set.equals(SPACE)) return '\\s'
   if (set.size() === 1) return showChar(set.ranges[0]![0])
-  const parts = set.ranges.slice(0, 6).map(([a, b]) => (a === b ? showChar(a) : `${showChar(a)}-${showChar(b)}`))
+  const ch = (c: number) => (c === 0x2d || c === 0x5d || c === 0x5c || c === 0x5e ? `\\${String.fromCodePoint(c)}` : showChar(c))
+  const parts = set.ranges.slice(0, 6).map(([a, b]) => (a === b ? ch(a) : b === a + 1 ? `${ch(a)}${ch(b)}` : `${ch(a)}-${ch(b)}`))
   return `[${parts.join('')}${set.ranges.length > 6 ? '…' : ''}]`
 }

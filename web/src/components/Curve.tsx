@@ -1,7 +1,7 @@
+import { useEffect, useRef, useState } from 'react'
 import { asTime, num, visible } from '../lib/format.ts'
 import type { FindingView } from '../lib/view.ts'
 
-const W = 640
 const H = 220
 const PAD = { l: 52, r: 16, t: 18, b: 34 }
 
@@ -21,6 +21,16 @@ const short = (n: number) => (n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e3 
 
 /** Steps against input length, as measured on the counting matcher. */
 export function Curve({ f }: { f: FindingView }) {
+  // The chart is drawn at its real width so its text stays at its set size.
+  const box = useRef<HTMLDivElement>(null)
+  const [W, setW] = useState(640)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setW(Math.max(260, Math.round(e!.contentRect.width))))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const s = f.samples
   const maxX = Math.max(...s.map((p) => p.length))
   const maxY = Math.max(...s.map((p) => p.steps))
@@ -36,7 +46,8 @@ export function Curve({ f }: { f: FindingView }) {
         <h2 id="curve-title">Measured cost</h2>
         <span className="panel-note">Steps counted, not timed</span>
       </header>
-      <svg className="curve" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Steps grow ${word}ally with input length, from ${num(s[0]!.steps)} at ${s[0]!.length} characters to ${num(s.at(-1)!.steps)} at ${s.at(-1)!.length}. The table below lists every measurement.`}>
+      <div ref={box} className="curve-box">
+      <svg className="curve" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Steps grow ${word}ally with input length, from ${num(s[0]!.steps)} at ${s[0]!.length} characters to ${num(s.at(-1)!.steps)} at ${s.at(-1)!.length}. The table below lists every measurement.`}>
         {yt.map((v) => (
           <g key={`y${v}`}>
             <line className="grid" x1={PAD.l} x2={W - PAD.r} y1={sy(v)} y2={sy(v)} />
@@ -61,6 +72,7 @@ export function Curve({ f }: { f: FindingView }) {
           <circle key={p.n} className={`curve-dot${p.gaveUp ? ' is-limit' : ''}`} cx={sx(p.length)} cy={sy(p.steps)} r={3.5} />
         ))}
       </svg>
+      </div>
       <div className="table-scroll">
       <table className="specimen">
         <caption className="sr-only">Each measured run: the attack at that length, its length and the steps it took</caption>
@@ -73,7 +85,7 @@ export function Curve({ f }: { f: FindingView }) {
             <th scope="col" className="num">
               Steps
             </th>
-            <th scope="col" className="num">
+            <th scope="col" className="num wide-col">
               At 10⁸/s
             </th>
           </tr>
@@ -95,7 +107,7 @@ export function Curve({ f }: { f: FindingView }) {
                   {num(p.steps)}
                   {p.gaveUp && <span className="limit"> limit</span>}
                 </td>
-                <td className="num">{asTime(p.steps)}</td>
+                <td className="num wide-col">{asTime(p.steps)}</td>
               </tr>
             )
           })}

@@ -9,7 +9,7 @@ import { Curve } from './components/Curve.tsx'
 import { Fix } from './components/Fix.tsx'
 import { Maze } from './components/Maze.tsx'
 import { ExplainPanel, SharePanel, TryPanel } from './components/Panels.tsx'
-import { MarkedPattern, PatternField, type Mark } from './components/Pattern.tsx'
+import { MarkKey, PatternField, type Mark } from './components/Pattern.tsx'
 import { Verdict } from './components/Verdict.tsx'
 
 type Tab = 'try' | 'share' | 'explain'
@@ -85,6 +85,9 @@ export function App() {
   const finding = view?.findings[0]
   const marks: Mark[] = useMemo(() => (finding ? finding.spans.map((span, i) => ({ span, label: `P${i + 1}` })) : []), [finding])
 
+  // Marks are drawn on the text being edited; hide them while it differs from what was analysed.
+  const visibleMarks = view && view.source === splitLiteral(source, flags).source ? marks : []
+
   const onMazeActive = useCallback((span: readonly [number, number] | null, which: 'original' | 'rewrite') => setActive(which === 'original' && span ? [span[0], span[1]] : null), [])
 
   const openTab = (t: Tab) => {
@@ -157,9 +160,9 @@ export function App() {
         )}
 
         <section className="pattern-block" aria-label="Pattern">
-          <PatternField source={source} flags={flags} onSource={setSource} onFlags={setFlags} status={status} error={error} />
+          <PatternField source={source} flags={flags} onSource={setSource} onFlags={setFlags} status={status} error={error} marks={error ? [] : visibleMarks} active={error ? null : active} />
+          {view && !error && <MarkKey source={view.source} marks={marks} overlap={finding?.overlap ?? null} search={finding?.search ?? false} />}
           {example && <p className="example-story">Example: {example.story}</p>}
-          {view && !error && <MarkedPattern source={view.source} marks={marks} active={active} overlap={finding?.overlap ?? null} search={finding?.search ?? false} />}
         </section>
 
         {view && !error && (

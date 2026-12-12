@@ -15,19 +15,24 @@ export function TryPanel({ source, flags, valid }: { source: string; flags: stri
   const id = useId()
   const [text, setText] = useState(DEFAULT_INPUTS.join('\n'))
   const [rows, setRows] = useState<TryView[]>([])
+  const [running, setRunning] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
     if (!valid) return
     const inputs = text.split('\n').slice(0, 20)
+    setRunning(true)
     const t = window.setTimeout(() => {
       tryPattern(source, flags, inputs)
         .then((r) => {
           setRows(r)
           setError('')
+          setRunning(false)
         })
         .catch((e: Error) => {
-          if (!(e instanceof Superseded)) setError(e.message)
+          if (e instanceof Superseded) return
+          setError(e.message)
+          setRunning(false)
         })
     }, 200)
     return () => clearTimeout(t)
@@ -40,8 +45,11 @@ export function TryPanel({ source, flags, valid }: { source: string; flags: stri
       </label>
       <textarea id={`${id}-t`} className="mono-input try-input" value={text} onChange={(e) => setText(e.target.value)} rows={4} spellCheck={false} />
       {error && <p className="form-error">{error}</p>}
+      <p className="try-status" aria-live="polite">
+        {running ? 'Running the inputs through the counting engine…' : `${rows.length} ${rows.length === 1 ? 'input' : 'inputs'}, up to 5 million steps each.`}
+      </p>
       <div className="table-scroll">
-      <table className="try-table">
+      <table className={`try-table${running ? ' is-running' : ''}`}>
         <caption className="sr-only">Each input, whether it matched, and the steps it took</caption>
         <thead>
           <tr>

@@ -15,6 +15,7 @@ async function page(width, height, path = '/') {
   await p.goto(url + path)
   await p.evaluate(() => document.fonts.ready)
   await p.locator('.verdict:not(.is-busy)').waitFor({ timeout: 20000 })
+  await p.locator('.try-table:not(.is-running) tbody tr').first().waitFor({ timeout: 20000 }).catch(() => {})
   await p.waitForTimeout(300)
   return p
 }
@@ -28,7 +29,7 @@ const max = Number(await slider.getAttribute('max'))
 await slider.fill(String(Math.round(max * 0.45)))
 await d.waitForTimeout(150)
 await d.locator('.maze-panel').screenshot({ path: `${out}/desktop-maze-scrub.png` })
-await d.locator('.pattern-block').screenshot({ path: `${out}/desktop-pattern-active.png` })
+await d.evaluate(() => window.scrollTo(0, 0)); await d.locator('.pattern-block').screenshot({ path: `${out}/desktop-pattern-active.png` })
 await d.getByRole('tab', { name: /Rewrite/ }).click()
 await d.waitForTimeout(150)
 await d.locator('.maze-panel').screenshot({ path: `${out}/desktop-maze-rewrite.png` })

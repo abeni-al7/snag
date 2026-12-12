@@ -28,7 +28,7 @@ export function Verdict({ verdict, finding, busy }: Props) {
 function SafeNote() {
   return (
     <div className="attack attack-safe">
-      <p>Snag searched the pattern for two ways to read the same text and found none that the engine would explore. The maze below shows a normal run.</p>
+      <p>Snag searched the pattern for two ways to read the same text and found none that the engine would explore. The maze below shows it matching a typical input in one pass.</p>
     </div>
   )
 }
@@ -41,6 +41,9 @@ function Attack({ f }: { f: FindingView }) {
   const suf = [...f.suffix]
   const full = f.secondAt ? f.prefix + f.pump.repeat(Math.max(1, Math.round((f.secondAt - f.prefix.length - f.suffix.length) / f.pump.length))) + f.suffix : null
   const last = f.samples.filter((s) => !s.gaveUp).at(-1)
+  const reps = f.secondAt ? Math.max(1, Math.round((f.secondAt - f.prefix.length - f.suffix.length) / f.pump.length)) : 0
+  // Too long to paste as text, so it is offered as an expression that builds it.
+  const code = `${JSON.stringify(f.prefix)} + ${JSON.stringify(f.pump)}.repeat(${reps}) + ${JSON.stringify(f.suffix)}`
   return (
     <div className="attack">
       <p className="attack-head">Attack string</p>
@@ -75,10 +78,10 @@ function Attack({ f }: { f: FindingView }) {
             last && `Measured ${num(last.steps)} steps at ${last.length} characters (${asTime(last.steps)}).`
           )}
         </span>
-        {full && full.length <= 4000 && (
-          <button type="button" className="btn btn-quiet btn-small" onClick={() => copy(full)}>
+        {full && (
+          <button type="button" className="btn btn-quiet btn-small" onClick={() => copy(full.length <= 4000 ? full : code)}>
             <Copy aria-hidden="true" size={14} />
-            {copied ? 'Copied' : `Copy the ${num(full.length)}-character attack`}
+            {copied ? 'Copied' : full.length <= 4000 ? `Copy the ${num(full.length)}-character attack` : 'Copy the attack as JavaScript'}
           </button>
         )}
       </p>
