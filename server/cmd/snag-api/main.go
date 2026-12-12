@@ -35,7 +35,7 @@ func run(log *slog.Logger) error {
 
 	port := env("PORT", "8797")
 	cfg := api.Config{
-		AllowedOrigins:   strings.Fields(strings.ReplaceAll(env("ALLOWED_ORIGINS", "http://localhost:5186"), ",", " ")),
+		AllowedOrigins:   strings.Fields(strings.ReplaceAll(env("ALLOWED_ORIGINS", "http://localhost:5187"), ",", " ")),
 		TrustedProxyHops: envInt("TRUSTED_PROXY_HOPS", 0),
 		TTL:              time.Duration(envInt("TTL_DAYS", 30)) * 24 * time.Hour,
 		MaxBodyBytes:     int64(envInt("MAX_BODY_KB", 64)) << 10,
