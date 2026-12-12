@@ -696,7 +696,7 @@ button {
 
 .maze {
   display: block;
-  margin: var(--s-3) auto;
+  margin: var(--s-3) 0;
 }
 
 .maze-cell {
@@ -1049,6 +1049,11 @@ button {
   font-size: 0.9375rem;
 }
 
+.try-table td.num,
+.try-table th.num {
+  white-space: nowrap;
+}
+
 .try-status {
   font-size: 0.875rem;
   color: var(--k-2);
@@ -1059,6 +1064,11 @@ button {
 }
 
 .try-text {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.try-table td:nth-child(2) {
   white-space: nowrap;
 }
 

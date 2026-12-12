@@ -66,7 +66,7 @@ export function TryPanel({ source, flags, valid }: { source: string; flags: stri
               <td>
                 <code className="try-text">{[...r.input].slice(0, 40).map(visible).join('') || <span className="muted">(empty)</span>}</code>
               </td>
-              <td>{r.gaveUp ? <span className="result-limit">Stopped at 5M steps</span> : r.matched ? <span className="result-yes">Match</span> : <span className="result-no">No match</span>}</td>
+              <td>{r.gaveUp ? <span className="result-limit">Stopped</span> : r.matched ? <span className="result-yes">Match</span> : <span className="result-no">No match</span>}</td>
               <td className={`num${r.steps > 100_000 ? ' is-heavy' : ''}`}>{num(r.steps)}</td>
             </tr>
           ))}
