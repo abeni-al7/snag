@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "title": "Signup form names",
+  "source": "^(\\w+\\s?)*$",
+  "flags": "",
+  "verdict": "exponential",
+  "findings": [
+    {
+      "kind": "exponential",
+      "degree": null,
+      "prefix": "a",
+      "pump": "aa",
+      "suffix": "-",
+      "spans": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "overlap": "\\w",
+      "search": false,
+      "samples": [
+        {
+          "length": 4,
+          "steps": 103
+        },
+        {
+          "length": 6,
+          "steps": 439
+        },
+        {
+          "length": 8,
+          "steps": 1783
+        },
+        {
+          "length": 10,
+          "steps": 7159
+        },
+        {
+          "length": 12,
+          "steps": 28663
+        },
+        {
+          "length": 14,
+          "steps": 114679
+        },
+        {
+          "length": 16,
+          "steps": 458743
+        },
+        {
+          "length": 18,
+          "steps": 1834999
+        }
+      ]
+    }
+  ],
+  "rewrite": {
+    "source": "^(?:\\w+(?:\\s\\w+)*\\s?)?$",
+    "equivalence": "proven",
+    "strings": null,
+    "capturesChanged": true
+  }
+}
