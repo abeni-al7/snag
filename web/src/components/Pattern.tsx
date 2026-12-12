@@ -52,7 +52,7 @@ export function PatternField({ source, flags, onSource, onFlags, status, error, 
               <span key={i} className={`pm${on.length ? ' is-blamed' : ''}${lit ? ' is-active' : ''}`} style={bands.length ? { background: [...bands, lit ? 'var(--yellow)' : 'transparent'].join(', ') } : undefined}>
                 {c}
                 {starts.map((m) => (
-                  <span key={m.label} className="pm-label" style={{ ['--k' as string]: marks.indexOf(m) }}>
+                  <span key={m.label} className="pm-label" style={{ ['--mark' as string]: marks.indexOf(m) }}>
                     {m.label}
                   </span>
                 ))}

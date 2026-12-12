@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T15:59:23+00:00",
+  "title": "Design System: Snag",
+  "extensions": {
+    "colorMeta": {
+      "process-yellow": {
+        "role": "primary",
+        "displayName": "Process Yellow",
+        "canonical": "#ffe500",
+        "tonalRamp": [
+          "oklch(15% 0.048 101)",
+          "oklch(26% 0.084 101)",
+          "oklch(38% 0.120 101)",
+          "oklch(49% 0.157 101)",
+          "oklch(61% 0.189 101)",
+          "oklch(72% 0.152 101)",
+          "oklch(84% 0.116 101)",
+          "oklch(95% 0.080 101)"
+        ]
+      },
+      "yellow-tint": {
+        "role": "primary",
+        "displayName": "Yellow Tint",
+        "canonical": "#fff7b3",
+        "tonalRamp": [
+          "oklch(15% 0.022 102)",
+          "oklch(26% 0.038 102)",
+          "oklch(38% 0.054 102)",
+          "oklch(49% 0.071 102)",
+          "oklch(61% 0.085 102)",
+          "oklch(72% 0.069 102)",
+          "oklch(84% 0.052 102)",
+          "oklch(95% 0.036 102)"
+        ]
+      },
+      "key-black": {
+        "role": "neutral",
+        "displayName": "Key Black",
+        "canonical": "#231f20",
+        "tonalRamp": [
+          "oklch(15% 0.006 1)",
+          "oklch(26% 0.006 1)",
+          "oklch(38% 0.006 1)",
+          "oklch(49% 0.006 1)",
+          "oklch(61% 0.006 1)",
+          "oklch(72% 0.006 1)",
+          "oklch(84% 0.006 1)",
+          "oklch(95% 0.006 1)"
+        ]
+      },
+      "key-70": {
+        "role": "neutral",
+        "displayName": "Key 70",
+        "canonical": "#5c5856",
+        "tonalRamp": [
+          "oklch(15% 0.006 49)",
+          "oklch(26% 0.006 49)",
+          "oklch(38% 0.006 49)",
+          "oklch(49% 0.006 49)",
+          "oklch(61% 0.006 49)",
+          "oklch(72% 0.006 49)",
+          "oklch(84% 0.006 49)",
+          "oklch(95% 0.006 49)"
+        ]
+      },
+      "key-60": {
+        "role": "neutral",
+        "displayName": "Key 60",
+        "canonical": "#6e6a68",
+        "tonalRamp": [
+          "oklch(15% 0.006 49)",
+          "oklch(26% 0.006 49)",
+          "oklch(38% 0.006 49)",
+          "oklch(49% 0.006 49)",
+          "oklch(61% 0.006 49)",
+          "oklch(72% 0.006 49)",
+          "oklch(84% 0.006 49)",
+          "oklch(95% 0.006 49)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d9d7d6",
+        "tonalRamp": [
+          "oklch(15% 0.003 49)",
+          "oklch(26% 0.003 49)",
+          "oklch(38% 0.003 49)",
+          "oklch(49% 0.003 49)",
+          "oklch(61% 0.003 49)",
+          "oklch(72% 0.003 49)",
+          "oklch(84% 0.003 49)",
+          "oklch(95% 0.003 49)"
+        ]
+      },
+      "rule-light": {
+        "role": "neutral",
+        "displayName": "Rule Light",
+        "canonical": "#ecebea",
+        "tonalRamp": [
+          "oklch(15% 0.002 68)",
+          "oklch(26% 0.002 68)",
+          "oklch(38% 0.002 68)",
+          "oklch(49% 0.002 68)",
+          "oklch(61% 0.002 68)",
+          "oklch(72% 0.002 68)",
+          "oklch(84% 0.002 68)",
+          "oklch(95% 0.002 68)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "process-magenta": {
+        "role": "secondary",
+        "displayName": "Process Magenta",
+        "canonical": "#e6007e",
+        "tonalRamp": [
+          "oklch(15% 0.061 359)",
+          "oklch(26% 0.108 359)",
+          "oklch(38% 0.154 359)",
+          "oklch(49% 0.201 359)",
+          "oklch(61% 0.241 359)",
+          "oklch(72% 0.195 359)",
+          "oklch(84% 0.148 359)",
+          "oklch(95% 0.102 359)"
+        ]
+      },
+      "magenta-ink": {
+        "role": "secondary",
+        "displayName": "Magenta Ink",
+        "canonical": "#b8006a",
+        "tonalRamp": [
+          "oklch(15% 0.052 356)",
+          "oklch(26% 0.092 356)",
+          "oklch(38% 0.132 356)",
+          "oklch(49% 0.172 356)",
+          "oklch(61% 0.206 356)",
+          "oklch(72% 0.167 356)",
+          "oklch(84% 0.127 356)",
+          "oklch(95% 0.087 356)"
+        ]
+      },
+      "magenta-tint": {
+        "role": "secondary",
+        "displayName": "Magenta Tint",
+        "canonical": "#fde6f2",
+        "tonalRamp": [
+          "oklch(15% 0.007 345)",
+          "oklch(26% 0.013 345)",
+          "oklch(38% 0.019 345)",
+          "oklch(49% 0.024 345)",
+          "oklch(61% 0.029 345)",
+          "oklch(72% 0.024 345)",
+          "oklch(84% 0.018 345)",
+          "oklch(95% 0.012 345)"
+        ]
+      },
+      "process-cyan": {
+        "role": "tertiary",
+        "displayName": "Process Cyan",
+        "canonical": "#009fe3",
+        "tonalRamp": [
+          "oklch(15% 0.037 238)",
+          "oklch(26% 0.065 238)",
+          "oklch(38% 0.093 238)",
+          "oklch(49% 0.121 238)",
+          "oklch(61% 0.146 238)",
+          "oklch(72% 0.118 238)",
+          "oklch(84% 0.089 238)",
+          "oklch(95% 0.061 238)"
+        ]
+      },
+      "cyan-ink": {
+        "role": "tertiary",
+        "displayName": "Cyan Ink",
+        "canonical": "#006c9c",
+        "tonalRamp": [
+          "oklch(15% 0.028 238)",
+          "oklch(26% 0.049 238)",
+          "oklch(38% 0.070 238)",
+          "oklch(49% 0.092 238)",
+          "oklch(61% 0.110 238)",
+          "oklch(72% 0.089 238)",
+          "oklch(84% 0.068 238)",
+          "oklch(95% 0.046 238)"
+        ]
+      },
+      "cyan-tint": {
+        "role": "tertiary",
+        "displayName": "Cyan Tint",
+        "canonical": "#e3f4fc",
+        "tonalRamp": [
+          "oklch(15% 0.005 228)",
+          "oklch(26% 0.009 228)",
+          "oklch(38% 0.013 228)",
+          "oklch(49% 0.017 228)",
+          "oklch(61% 0.021 228)",
+          "oklch(72% 0.017 228)",
+          "oklch(84% 0.013 228)",
+          "oklch(95% 0.009 228)"
+        ]
+      },
+      "verdict-exponential": {
+        "role": "verdict",
+        "displayName": "Exponential Red",
+        "canonical": "#e30613",
+        "tonalRamp": [
+          "oklch(15% 0.058 28)",
+          "oklch(26% 0.103 28)",
+          "oklch(38% 0.148 28)",
+          "oklch(49% 0.192 28)",
+          "oklch(61% 0.231 28)",
+          "oklch(72% 0.187 28)",
+          "oklch(84% 0.142 28)",
+          "oklch(95% 0.097 28)"
+        ]
+      },
+      "verdict-polynomial": {
+        "role": "verdict",
+        "displayName": "Polynomial Orange",
+        "canonical": "#f39200",
+        "tonalRamp": [
+          "oklch(15% 0.042 65)",
+          "oklch(26% 0.074 65)",
+          "oklch(38% 0.106 65)",
+          "oklch(49% 0.138 65)",
+          "oklch(61% 0.165 65)",
+          "oklch(72% 0.134 65)",
+          "oklch(84% 0.102 65)",
+          "oklch(95% 0.070 65)"
+        ]
+      },
+      "verdict-safe": {
+        "role": "verdict",
+        "displayName": "Safe Green",
+        "canonical": "#00843d",
+        "tonalRamp": [
+          "oklch(15% 0.036 151)",
+          "oklch(26% 0.064 151)",
+          "oklch(38% 0.092 151)",
+          "oklch(49% 0.120 151)",
+          "oklch(61% 0.144 151)",
+          "oklch(72% 0.116 151)",
+          "oklch(84% 0.088 151)",
+          "oklch(95% 0.061 151)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Verdict",
+        "purpose": "The verdict word on its ink slab only."
+      },
+      "pattern": {
+        "displayName": "Pattern",
+        "purpose": "The pattern field; tall line-height holds blame bands and mark numbers."
+      },
+      "headline": {
+        "displayName": "Wordmark",
+        "purpose": "The wordmark in the top bar."
+      },
+      "title": {
+        "displayName": "Panel title",
+        "purpose": "Panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, ledes."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Reasoning, mark key, tab text, inputs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, tab names, attack heading."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Status lines, tables, counters, footer."
+      },
+      "cell": {
+        "displayName": "Cell",
+        "purpose": "Characters held in fixed attack-string cells."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Check-result stamp labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for control background/color changes and the verdict dim."
+      },
+      {
+        "name": "fast",
+        "value": "140ms",
+        "purpose": "Duration of every control transition."
+      },
+      {
+        "name": "maze-step",
+        "value": "8-60ms per move (160ms under reduced motion)",
+        "purpose": "Playback rate of the search maze."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "single-column",
+        "value": "980px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default ruled button on paper; hover fills yellow tint.",
+      "html": "<button class=\"ds-btn\">Check</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 16px; font:600 0.9375rem var(--sans); color:var(--k); background:var(--paper); border:1px solid var(--k); border-radius:0; cursor:pointer; transition:background var(--fast) var(--ease), color var(--fast) var(--ease); } .ds-btn:focus-visible { outline:2px solid var(--k); outline-offset:2px; } .ds-btn:hover { background:var(--yellow-tint); }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Key-black filled action for Share and Explain.",
+      "html": "<button class=\"ds-btn ds-btn-ink\">Copy link</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 16px; font:600 0.9375rem var(--sans); color:var(--k); background:var(--paper); border:1px solid var(--k); border-radius:0; cursor:pointer; transition:background var(--fast) var(--ease), color var(--fast) var(--ease); } .ds-btn:focus-visible { outline:2px solid var(--k); outline-offset:2px; } .ds-btn-ink { background:var(--k); color:var(--paper); } .ds-btn-ink:hover { background:var(--k-2); }"
+    },
+    {
+      "name": "Cyan Button",
+      "kind": "button",
+      "refersTo": "button-cyan",
+      "description": "Copy the checked rewrite; the only cyan-filled control.",
+      "html": "<button class=\"ds-btn ds-btn-cyan\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"14\" height=\"14\"/><path d=\"M4 16V4h12\"/></svg>Copy rewrite</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 16px; font:600 0.9375rem var(--sans); color:var(--k); background:var(--paper); border:1px solid var(--k); border-radius:0; cursor:pointer; transition:background var(--fast) var(--ease), color var(--fast) var(--ease); } .ds-btn:focus-visible { outline:2px solid var(--k); outline-offset:2px; } .ds-btn-cyan { background:var(--cyan-ink); border-color:var(--cyan-ink); color:var(--paper); } .ds-btn-cyan:hover { background:var(--k); border-color:var(--k); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "button-bar",
+      "description": "Process-yellow shell bar with the wordmark and bar buttons.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" aria-hidden=\"true\"><path d=\"M3 3h20v20H3z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><path d=\"M3 9h8v8H7M17 3v6h-4M23 15h-8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg>Snag</a><nav class=\"ds-actions\"><button class=\"ds-bar-btn\">Examples</button><button class=\"ds-bar-btn\">Share</button><button class=\"ds-bar-btn\">Explain</button></nav></header>",
+      "css": ".ds-topbar { display:flex; align-items:center; gap:24px; min-height:60px; padding:8px 24px; background:var(--yellow); border-bottom:1px solid var(--k); font-family:var(--sans); color:var(--k); } .ds-wordmark { display:inline-flex; align-items:center; gap:8px; font-weight:900; font-size:1.5rem; letter-spacing:-0.02em; color:inherit; text-decoration:none; } .ds-actions { display:flex; gap:8px; margin-left:auto; } .ds-bar-btn { min-height:40px; padding:0 16px; font:600 0.9375rem var(--sans); color:var(--k); background:transparent; border:1px solid var(--k); border-radius:0; cursor:pointer; transition:background var(--fast) var(--ease); } .ds-bar-btn:hover { background:var(--paper); } .ds-bar-btn:focus-visible { outline:2px solid var(--k); outline-offset:2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square ruled field; mono for patterns and inputs.",
+      "html": "<input class=\"ds-input\" placeholder=\"^\\w+(\\s\\w+)*\\s?$\">",
+      "css": ".ds-input { min-height:40px; padding:8px 12px; font:400 0.9375rem var(--mono); font-variant-ligatures:none; color:var(--k); background:var(--paper); border:1px solid var(--k); border-radius:0; } .ds-input::placeholder { color:var(--k-3); } .ds-input:focus-visible { outline:2px solid var(--k); outline-offset:2px; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Equal-width tabs; selected fills yellow tint with a 3px black underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"is-on\" role=\"tab\">Test inputs</button><button role=\"tab\">Share</button><button role=\"tab\">Explain</button></div>",
+      "css": ".ds-tabs { display:flex; border:1px solid var(--k); background:var(--paper); } .ds-tabs button { flex:1; min-height:46px; font:700 0.9375rem var(--sans); color:var(--k); background:var(--paper); border:0; border-bottom:3px solid transparent; cursor:pointer; } .ds-tabs button + button { border-left:1px solid var(--rule); } .ds-tabs button.is-on { background:var(--yellow-tint); border-bottom-color:var(--k); } .ds-tabs button:hover { background:var(--yellow-tint); } .ds-tabs button:focus-visible { outline:2px solid var(--k); outline-offset:-4px; }"
+    },
+    {
+      "name": "Verdict Slab",
+      "kind": "custom",
+      "refersTo": "verdict-exponential",
+      "description": "The verdict word on a full flood of its ink, attack string in cells beside it.",
+      "html": "<section class=\"ds-verdict\"><div class=\"ds-slab\"><h1>Exponential</h1><p>Each extra character of the attack multiplies the work.</p></div><div class=\"ds-attack\"><b>Attack string</b><div class=\"ds-cells\"><span>a</span><span class=\"p\">a</span><span class=\"p\">a</span><span class=\"p\">a</span><span class=\"p\">a</span><span class=\"s\">-</span></div></div></section>",
+      "css": ".ds-verdict { display:grid; grid-template-columns:5fr 7fr; border:1px solid var(--k); font-family:var(--sans); color:var(--k); } .ds-slab { display:grid; gap:8px; padding:16px 24px; background:var(--exp); color:var(--paper); } .ds-slab h1 { margin:0; font-weight:900; font-size:clamp(2.25rem,3.6vw,3.25rem); line-height:0.95; letter-spacing:-0.035em; } .ds-slab p { margin:0; font-weight:500; font-size:1.0625rem; max-width:34ch; } .ds-attack { display:grid; gap:12px; align-content:center; padding:16px 24px; border-left:1px solid var(--k); background:var(--paper); } .ds-attack b { font-weight:700; font-size:0.9375rem; } .ds-cells { display:flex; } .ds-cells span { display:inline-grid; place-items:center; width:1.5rem; height:1.95rem; margin-left:-1px; font:500 1.0625rem/1 var(--mono); border:1px solid var(--k); background:var(--paper); } .ds-cells span:first-child { margin-left:0; } .ds-cells .p { color:var(--magenta-ink); font-weight:700; border-bottom:3px solid var(--magenta); } .ds-cells .s { background:var(--k); color:var(--paper); }"
+    },
+    {
+      "name": "Stamps",
+      "kind": "chip",
+      "refersTo": "stamp-proven",
+      "description": "Square solid-ink check labels, never rotated.",
+      "html": "<div class=\"ds-stamps\"><span class=\"ds-stamp proven\">Proven equal</span><span class=\"ds-stamp tested\">Tested equal</span><span class=\"ds-stamp differs\">Differs</span><span class=\"ds-stamp slow\">Still slow</span><span class=\"ds-stamp unknown\">Not compared</span></div>",
+      "css": ".ds-stamps { display:flex; flex-wrap:wrap; gap:8px; } .ds-stamp { padding:3px 8px; font:800 0.8125rem var(--sans); color:var(--paper); white-space:nowrap; } .ds-stamp.proven { background:var(--cyan-ink); } .ds-stamp.tested { background:var(--k); } .ds-stamp.differs { background:var(--exp); } .ds-stamp.slow { background:var(--magenta-ink); } .ds-stamp.unknown { background:var(--k-2); }"
+    },
+    {
+      "name": "Rewrite Code Box",
+      "kind": "card",
+      "refersTo": "rewrite-code",
+      "description": "The checked rewrite on cyan tint with its stamp.",
+      "html": "<div class=\"ds-rewrite\"><code>/^(?:\\w+(?:\\s\\w+)*\\s?)?$/</code><span class=\"ds-stamp-p\">Proven equal</span></div>",
+      "css": ".ds-rewrite { display:flex; align-items:flex-start; gap:12px; } .ds-rewrite code { flex:1; padding:8px 12px; font:600 1.0625rem var(--mono); font-variant-ligatures:none; color:var(--k); background:var(--cyan-tint); border:1px solid var(--cyan); } .ds-stamp-p { margin-top:4px; padding:3px 8px; font:800 0.8125rem var(--sans); color:var(--paper); background:var(--cyan-ink); }"
+    },
+    {
+      "name": "Pattern Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The pattern at display size with stacked magenta blame bands and numbered marks.",
+      "html": "<div class=\"ds-pattern\">^<span class=\"b2\"><i>P1</i>(<span class=\"b1\"><i>P2</i>\\w+</span>\\s?)*</span>$</div>",
+      "css": ".ds-pattern { padding:12px 16px 20px; font:500 1.625rem/2.1 var(--mono); font-variant-ligatures:none; color:var(--k); background:var(--paper); border:1px solid var(--k); } .ds-pattern span { position:relative; color:var(--magenta-ink); font-weight:700; } .ds-pattern .b1 { background:linear-gradient(var(--magenta),var(--magenta)) 0 100% / 100% 4px no-repeat; } .ds-pattern .b2 { background:linear-gradient(var(--magenta),var(--magenta)) 0 calc(100% + 6px) / 100% 4px no-repeat; } .ds-pattern i { position:absolute; left:0; top:-0.55em; font:normal 800 0.6875rem/1 var(--sans); color:var(--magenta-ink); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Puzzle Book in Four Inks",
+    "overview": "\n**Creative North Star: \"The Puzzle Book in Four Inks\"**\n\nSnag is printed like a puzzle magazine: a process-yellow masthead, a bright white page, black line work at one pixel, and the remaining process inks given jobs. Magenta is the solver's pencil. It marks the attack, the blamed parts of the pattern, the route through the search maze and the measured curve. Cyan is the way through. It marks the rewrite, its route and its proof. The verdict inks are process mixes (red, orange, green) and appear only where a verdict or a check result is being stated.\n\nThe page is dense and working. Everything sits in square, ruled boxes on white, separated by 24px gutters, and the content inside each box is the evidence itself: characters in fixed cells, a maze drawn from the engine's actual moves, a curve from counted runs, and stamps on checked rewrites. Nothing floats, glows or fades in. Depth comes from rules and ink fills, never from shadow.\n\nLibre Franklin carries every word, with its black weight kept for the verdict and the wordmark. Anything the user typed or the engine reads (the pattern, inputs, attack strings, rewrites) is set in the system monospace with ligatures off.",
+    "keyCharacteristics": [
+      "Process-yellow shell bar, white page, 1px key-black rules around every container.",
+      "Magenta for the attempt, cyan for the way through; the two never swap roles.",
+      "The verdict is a full slab of its ink with paper type.",
+      "Characters are held in fixed, bordered cells wherever a string is evidence.",
+      "Square corners and flat surfaces throughout."
+    ],
+    "rules": [
+      {
+        "name": "The Two Pencils Rule",
+        "body": "Magenta is always the engine's attempt or the thing to blame; cyan is always the fix or its route. A new surface that shows an attack uses magenta, one that shows a remedy uses cyan, and neither borrows the other.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict Ink Rule",
+        "body": "Red, orange and green appear only where a verdict or check outcome is being stated (the verdict slab, stamps, results, errors). They are never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Pairs Rule",
+        "body": "Process inks that cannot carry small text on white (process magenta, process cyan) have an ink partner (magenta-ink, cyan-ink) for text and small fills. Use the process ink for lines, bands and large fills; use the ink partner for type and labels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Weight Rule",
+        "body": "Weight 900 belongs to the verdict word and the wordmark. Panel titles stop at 800.",
+        "section": "typography"
+      },
+      {
+        "name": "The Countable Characters Rule",
+        "body": "Any string that is evidence (pattern, attack, rewrite, test input, maze header) is monospace with ligatures off, and where its length matters it is held in fixed bordered cells.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Page Rule",
+        "body": "If a surface needs to read as separate, give it a rule or an ink fill. Never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put a 1px key-black rule around every container and control, and keep corners square.",
+      "Do use magenta for the attack, the blame and the original route, and cyan for the rewrite, its route and its proof.",
+      "Do set the verdict as a full ink slab: paper type on red and green, key-black type on orange.",
+      "Do hold evidence strings in monospace with ligatures off, in fixed bordered cells when their length matters.",
+      "Do pair every color signal with a second cue: weight and numbered marks for blame, words on every stamp, a strike for a differing rewrite.",
+      "Do use the 4px spacing scale (4, 8, 12, 16, 24, 32, 48) and 24px between panels.",
+      "Do keep check results on the page as stamps once they are made."
+    ],
+    "donts": [
+      "Don't use drop shadows, glows or elevation of any kind; separate with rules and ink fills.",
+      "Don't round containers, controls, cells or stamps. Round shapes are for data marks in figures only.",
+      "Don't use visible gradients. The blame bands are drawn with single-color gradient layers as a drawing technique; they read as solid bars.",
+      "Don't use red, orange or green outside a verdict, a check result or an error.",
+      "Don't set small text in process magenta or process cyan; use magenta-ink and cyan-ink.",
+      "Don't use weight 900 outside the verdict word and the wordmark.",
+      "Don't rotate stamps or style them as rubber-stamp textures; they are square solid labels."
+    ]
+  }
+}

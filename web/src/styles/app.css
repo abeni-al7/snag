@@ -275,10 +275,6 @@ button {
   min-width: 0;
 }
 
-.pattern-row {
-  display: grid;
-  gap: var(--s-2);
-}
 
 .field-label {
   display: block;
@@ -372,7 +368,7 @@ button {
 }
 
 .pattern-input textarea::selection {
-  background: rgb(230 0 126 / 0.18);
+  background: var(--magenta-tint);
   color: transparent;
 }
 
@@ -396,7 +392,7 @@ button {
   top: -0.55em;
   font: 800 0.6875rem/1 var(--sans);
   color: var(--magenta-ink);
-  margin-left: calc(var(--k) * 1.6em);
+  margin-left: calc(var(--mark) * 1.6em);
   white-space: nowrap;
 }
 
@@ -525,9 +521,6 @@ button {
   row-gap: var(--s-2);
 }
 
-.attack-cells .cell {
-  border-color: var(--k);
-}
 
 .pump {
   position: relative;
@@ -687,11 +680,6 @@ button {
   max-height: 460px;
   border: 1px solid var(--k);
   background: var(--paper);
-  --route: var(--magenta);
-}
-
-.maze-scroll.is-rewrite {
-  --route: var(--cyan);
 }
 
 .maze {
@@ -777,7 +765,6 @@ button {
   min-height: 3em;
   padding: var(--s-2) var(--s-3);
   background: var(--yellow-tint);
-  border-left: 0;
   font-size: 0.9375rem;
 }
 
