@@ -36,9 +36,10 @@ export function Maze({ source, rewriteSource, trace, rewriteTrace, onActive }: P
     setPlaying(false)
   }, [t])
 
+  // A new pattern opens on its own search, not the previous pattern's rewrite.
   useEffect(() => {
-    if (!rewriteTrace) setWhich('original')
-  }, [rewriteTrace])
+    setWhich('original')
+  }, [trace])
 
   useEffect(() => {
     if (!playing) return
