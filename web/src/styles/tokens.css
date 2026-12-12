@@ -1,0 +1,39 @@
+/* A puzzle magazine printed in four process inks. Yellow is the shell,
+   magenta is the solver's pencil (attack, blame, route), cyan is the way
+   through (the rewrite). Verdict inks are process mixes. */
+:root {
+  --yellow: #ffe500;
+  --yellow-tint: #fff7b3;
+  --k: #231f20;
+  --k-2: #5c5856;
+  --k-3: #6e6a68;
+  --rule: #d9d7d6;
+  --rule-2: #ecebea;
+  --paper: #ffffff;
+
+  --magenta: #e6007e;
+  --magenta-ink: #b8006a;
+  --magenta-tint: #fde6f2;
+  --cyan: #009fe3;
+  --cyan-ink: #006c9c;
+  --cyan-tint: #e3f4fc;
+
+  --exp: #e30613;
+  --poly: #f39200;
+  --safe: #00843d;
+
+  --sans: 'Libre Franklin', system-ui, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --cell: 1.5rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 140ms;
+}
